@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>El zorro y la maestra — Actividad de comprensión lectora</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Merriweather:ital,wght@0,400;1,400&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --teal:        #0F6E56;
+    --teal-mid:    #1D9E75;
+    --teal-light:  #E1F5EE;
+    --teal-pale:   #F0FAF6;
+    --amber:       #854F0B;
+    --amber-light: #FAEEDA;
+    --blue:        #185FA5;
+    --blue-light:  #E6F1FB;
+    --coral:       #993C1D;
+    --coral-light: #FAECE7;
+    --ink:         #2C2A22;
+    --ink-mid:     #5A5750;
+    --ink-light:   #9B9890;
+    --sand:        #F5F2EC;
+    --sand-dark:   #EAE6DC;
+    --border:      #D4D0C8;
+    --white:       #FFFEFB;
+    --radius:      10px;
+    --radius-lg:   16px;
+    --shadow:      0 2px 12px rgba(44,42,34,.08);
+    --shadow-md:   0 4px 24px rgba(44,42,34,.12);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Nunito', sans-serif;
+    background: var(--sand);
+    color: var(--ink);
+    min-height: 100vh;
+    padding: 0 0 4rem;
+  }
+
+  /* ── TOP BANNER ── */
+  .banner {
+    background: var(--teal);
+    color: var(--white);
+    padding: .55rem 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: .78rem;
+    font-weight: 600;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+  }
+  .banner-right { font-weight: 400; opacity: .75; font-size: .72rem; letter-spacing: .02em; }
+
+  /* ── HERO ── */
+  .hero {
+    background: var(--white);
+    border-bottom: 1px solid var(--border);
+    padding: 2rem 2rem 1.6rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: "🦊";
+    position: absolute;
+    right: 2rem; top: 50%;
+    transform: translateY(-50%);
+    font-size: 5rem;
+    opacity: .12;
+    pointer-events: none;
+  }
+  .hero-tag {
+    display: inline-block;
+    background: var(--amber-light);
+    color: var(--amber);
+    font-size: .72rem;
+    font-weight: 800;
+    padding: .25rem .75rem;
+    border-radius: 99px;
+    letter-spacing: .05em;
+    text-transform: uppercase;
+    margin-bottom: .75rem;
+  }
+  .hero h1 {
+    font-family: 'Merriweather', serif;
+    font-size: 1.55rem;
+    color: var(--teal);
+    line-height: 1.3;
+    margin-bottom: .35rem;
+    max-width: 520px;
+  }
+  .hero p {
+    font-size: .88rem;
+    color: var(--ink-mid);
+    line-height: 1.6;
+    max-width: 500px;
+  }
+
+  /* ── META ROW ── */
+  .meta-bar {
+    background: var(--sand-dark);
+    border-bottom: 1px solid var(--border);
+    padding: .9rem 2rem;
+    display: flex;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+  }
+  .meta-field { display: flex; flex-direction: column; gap: .2rem; }
+  .meta-field label { font-size: .7rem; font-weight: 800; text-transform: uppercase; letter-spacing: .06em; color: var(--ink-light); }
+  .meta-field input {
+    border: none;
+    border-bottom: 1.5px solid var(--border);
+    background: transparent;
+    font-family: 'Nunito', sans-serif;
+    font-size: .92rem;
+    color: var(--ink);
+    padding: .2rem .3rem;
+    min-width: 180px;
+    outline: none;
+    transition: border-color .2s;
+  }
+  .meta-field input:focus { border-bottom-color: var(--teal-mid); }
+
+  /* ── MAIN CONTAINER ── */
+  .container {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 2rem 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.8rem;
+  }
+
+  /* ── CARD ── */
+  .card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    animation: slideUp .4s ease both;
+  }
+  @keyframes slideUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .card:nth-child(1) { animation-delay: .05s; }
+  .card:nth-child(2) { animation-delay: .10s; }
+  .card:nth-child(3) { animation-delay: .15s; }
+  .card:nth-child(4) { animation-delay: .20s; }
+  .card:nth-child(5) { animation-delay: .25s; }
+  .card:nth-child(6) { animation-delay: .30s; }
+
+  .card-head {
+    display: flex;
+    align-items: center;
+    gap: .75rem;
+    padding: 1rem 1.4rem;
+    border-bottom: 1px solid var(--border);
+    background: var(--teal-pale);
+  }
+  .num-badge {
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    background: var(--teal);
+    color: var(--white);
+    font-size: .8rem;
+    font-weight: 800;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .card-head h2 {
+    font-size: 1rem;
+    font-weight: 800;
+    color: var(--ink);
+    line-height: 1.3;
+  }
+
+  .card-body { padding: 1.2rem 1.4rem; display: flex; flex-direction: column; gap: 1rem; }
+
+  /* ── HINT BOX ── */
+  .hint {
+    background: var(--teal-light);
+    border-left: 3px solid var(--teal-mid);
+    border-radius: 0 var(--radius) var(--radius) 0;
+    padding: .6rem 1rem;
+    font-size: .83rem;
+    color: var(--ink-mid);
+    line-height: 1.6;
+  }
+  .hint strong { color: var(--teal); }
+
+  /* ── WORD GRID ── */
+  .word-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: .75rem; }
+  .word-item {
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    transition: border-color .2s, box-shadow .2s;
+  }
+  .word-item:focus-within { border-color: var(--teal-mid); box-shadow: 0 0 0 3px rgba(29,158,117,.12); }
+  .word-item.example { border-color: var(--teal-mid); background: var(--teal-light); }
+  .word-top {
+    padding: .5rem .75rem .3rem;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: .4rem;
+  }
+  .word-item.example .word-top { border-bottom-color: var(--teal-mid); }
+  .word-top-label { font-size: .68rem; font-weight: 800; text-transform: uppercase; letter-spacing: .05em; color: var(--ink-light); }
+  .word-top input {
+    border: none; background: transparent;
+    font-family: 'Nunito', sans-serif;
+    font-size: .92rem; font-weight: 700;
+    color: var(--teal);
+    outline: none; width: 100%;
+  }
+  .word-bottom { padding: .4rem .75rem .5rem; }
+  .word-bottom-label { font-size: .68rem; color: var(--ink-light); margin-bottom: .2rem; display: block; }
+  .word-bottom textarea {
+    width: 100%; border: none; background: transparent;
+    font-family: 'Nunito', sans-serif;
+    font-size: .8rem; color: var(--ink-mid);
+    resize: none; height: 50px; outline: none; line-height: 1.5;
+  }
+
+  /* ── ARC BOXES ── */
+  .arc-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: .75rem; }
+  .arc-box { border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; }
+  .arc-head {
+    padding: .55rem .85rem;
+    font-size: .78rem;
+    font-weight: 800;
+    border-bottom: 1px solid var(--border);
+  }
+  .arc-head.inicio  { background: var(--blue-light);  color: var(--blue); border-bottom-color: #B5D4F4; }
+  .arc-head.nudo    { background: var(--coral-light); color: var(--coral); border-bottom-color: #F5C4B2; }
+  .arc-head.desenlace { background: var(--teal-light);  color: var(--teal); border-bottom-color: #A7DFD0; }
+  .arc-hint { font-size: .72rem; font-weight: 400; opacity: .8; display: block; margin-top: .1rem; }
+  .arc-box textarea {
+    width: 100%; border: none; background: transparent;
+    font-family: 'Nunito', sans-serif;
+    font-size: .85rem; color: var(--ink);
+    resize: none; height: 90px; outline: none;
+    padding: .6rem .85rem; line-height: 1.6;
+  }
+
+  /* ── PERSPECTIVE BOX ── */
+  .persp-box {
+    border: 1px solid #B5D4F4;
+    border-radius: var(--radius);
+    overflow: hidden;
+  }
+  .persp-head {
+    background: var(--blue-light);
+    padding: .5rem 1rem;
+    font-size: .78rem;
+    font-weight: 700;
+    color: var(--blue);
+    border-bottom: 1px solid #B5D4F4;
+  }
+  .persp-body textarea {
+    width: 100%; border: none; background: transparent;
+    font-family: 'Nunito', sans-serif;
+    font-size: .9rem; color: var(--ink);
+    resize: none; min-height: 100px; outline: none;
+    padding: .8rem 1rem; line-height: 1.7;
+  }
+
+  /* ── OPEN ANSWER ── */
+  .open-box {
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    transition: border-color .2s, box-shadow .2s;
+  }
+  .open-box:focus-within { border-color: var(--teal-mid); box-shadow: 0 0 0 3px rgba(29,158,117,.12); }
+  .open-box textarea {
+    width: 100%; border: none; background: transparent;
+    font-family: 'Nunito', sans-serif;
+    font-size: .9rem; color: var(--ink);
+    resize: none; min-height: 110px; outline: none;
+    padding: .9rem 1rem; line-height: 1.7;
+  }
+  .word-count {
+    font-size: .72rem;
+    color: var(--ink-light);
+    text-align: right;
+    padding: .3rem .8rem;
+    border-top: 1px solid var(--border);
+    background: var(--sand);
+  }
+  .word-count.ok { color: var(--teal); }
+
+  /* ── CHOICE BUTTONS ── */
+  .choice-row { display: flex; gap: .75rem; flex-wrap: wrap; }
+  .choice-btn {
+    padding: .5rem 1.2rem;
+    border: 1.5px solid var(--border);
+    border-radius: 99px;
+    background: var(--white);
+    font-family: 'Nunito', sans-serif;
+    font-size: .88rem;
+    font-weight: 700;
+    color: var(--ink-mid);
+    cursor: pointer;
+    transition: all .2s;
+    display: flex; align-items: center; gap: .4rem;
+  }
+  .choice-btn:hover { border-color: var(--teal-mid); color: var(--teal); }
+  .choice-btn.selected { background: var(--teal-light); border-color: var(--teal-mid); color: var(--teal); }
+  .choice-btn .check { font-size: .85rem; }
+
+  /* ── PROGRESS BAR ── */
+  .progress-wrap {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 1.1rem 1.4rem;
+    box-shadow: var(--shadow);
+  }
+  .progress-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: .6rem; }
+  .progress-top span { font-size: .82rem; font-weight: 700; color: var(--ink-mid); }
+  .progress-top .pct { color: var(--teal); font-weight: 800; font-size: .95rem; }
+  .progress-track {
+    height: 8px; background: var(--sand-dark); border-radius: 99px; overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%; background: linear-gradient(90deg, var(--teal-mid), #4DB896);
+    border-radius: 99px;
+    width: 0%;
+    transition: width .5s ease;
+  }
+
+  /* ── FOOTER CARD ── */
+  .footer-card {
+    background: var(--teal);
+    border-radius: var(--radius-lg);
+    padding: 1.2rem 1.4rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+    box-shadow: var(--shadow-md);
+  }
+  .footer-card p { color: rgba(255,255,255,.85); font-size: .85rem; line-height: 1.5; }
+  .footer-card p strong { color: var(--white); display: block; margin-bottom: .2rem; }
+  .print-btn {
+    background: var(--white);
+    color: var(--teal);
+    border: none;
+    border-radius: var(--radius);
+    padding: .6rem 1.3rem;
+    font-family: 'Nunito', sans-serif;
+    font-size: .88rem;
+    font-weight: 800;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: opacity .2s;
+  }
+  .print-btn:hover { opacity: .88; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 560px) {
+    .hero h1 { font-size: 1.25rem; }
+    .arc-grid { grid-template-columns: 1fr; }
+    .word-grid { grid-template-columns: 1fr 1fr; }
+    .banner { font-size: .68rem; }
+    .container { padding: 1.2rem 1rem; }
+  }
+
+  @media print {
+    body { background: white; }
+    .banner, .progress-wrap, .footer-card, .print-btn { display: none; }
+    .card { box-shadow: none; border: 1px solid #ccc; break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+
+<div class="banner">
+  🦊 El zorro y la maestra · Comprensión lectora
+  <span class="banner-right">Sopa de Libros · Anaya · Manuel Rivas</span>
+</div>
+
+<div class="hero">
+  <span class="hero-tag">Actividad individual</span>
+  <h1>Actividad de comprensión lectora<br>— Pindo el zorro</h1>
+  <p>Lee cada instrucción con calma antes de responder. No hay respuestas incorrectas; lo importante es que expliques tu pensamiento con tus propias palabras.</p>
+</div>
+
+<div class="meta-bar">
+  <div class="meta-field">
+    <label>Nombre</label>
+    <input type="text" placeholder="Escribe tu nombre completo" id="meta-nombre" oninput="updateProgress()" />
+  </div>
+  <div class="meta-field">
+    <label>Grado</label>
+    <input type="text" placeholder="Ej. 4.º primaria" style="min-width:120px" />
+  </div>
+  <div class="meta-field">
+    <label>Fecha</label>
+    <input type="date" id="meta-fecha" />
+  </div>
+</div>
+
+<div class="container">
+
+  <!-- PROGRESS -->
+  <div class="progress-wrap">
+    <div class="progress-top">
+      <span>Progreso de la actividad</span>
+      <span class="pct" id="pct-label">0%</span>
+    </div>
+    <div class="progress-track">
+      <div class="progress-fill" id="progress-fill"></div>
+    </div>
+  </div>
+
+  <!-- 1 -->
+  <div class="card">
+    <div class="card-head">
+      <div class="num-badge">1</div>
+      <h2>Palabras para describir a Pindo</h2>
+    </div>
+    <div class="card-body">
+      <div class="hint"><strong>Cómo hacerlo:</strong> Escribe 5 adjetivos que describan a Pindo. Debajo de cada uno, escribe un momento del libro que muestre esa característica. El primer recuadro ya está de ejemplo.</div>
+      <div class="word-grid">
+        <div class="word-item example">
+          <div class="word-top">
+            <div>
+              <div class="word-top-label">Ejemplo</div>
+              <input type="text" value="Solitario" readonly style="color:var(--teal);font-weight:800;" />
+            </div>
+          </div>
+          <div class="word-bottom">
+            <span class="word-bottom-label">Momento del libro:</span>
+            <textarea readonly>Vive en el bosque sin familia ni amigos cercanos.</textarea>
+          </div>
+        </div>
+        <div class="word-item" id="w1">
+          <div class="word-top">
+            <div>
+              <div class="word-top-label">Adjetivo 1</div>
+              <input type="text" placeholder="Escribe aquí..." oninput="updateProgress()" />
+            </div>
+          </div>
+          <div class="word-bottom">
+            <span class="word-bottom-label">Momento del libro:</span>
+            <textarea placeholder="¿En qué parte lo ves?" oninput="updateProgress()"></textarea>
+          </div>
+        </div>
+        <div class="word-item" id="w2">
+          <div class="word-top">
+            <div>
+              <div class="word-top-label">Adjetivo 2</div>
+              <input type="text" placeholder="Escribe aquí..." oninput="updateProgress()" />
+            </div>
+          </div>
+          <div class="word-bottom">
+            <span class="word-bottom-label">Momento del libro:</span>
+            <textarea placeholder="¿En qué parte lo ves?" oninput="updateProgress()"></textarea>
+          </div>
+        </div>
+        <div class="word-item" id="w3">
+          <div class="word-top">
+            <div>
+              <div class="word-top-label">Adjetivo 3</div>
+              <input type="text" placeholder="Escribe aquí..." oninput="updateProgress()" />
+            </div>
+          </div>
+          <div class="word-bottom">
+            <span class="word-bottom-label">Momento del libro:</span>
+            <textarea placeholder="¿En qué parte lo ves?" oninput="updateProgress()"></textarea>
+          </div>
+        </div>
+        <div class="word-item" id="w4">
+          <div class="word-top">
+            <div>
+              <div class="word-top-label">Adjetivo 4</div>
+              <input type="text" placeholder="Escribe aquí..." oninput="updateProgress()" />
+            </div>
+          </div>
+          <div class="word-bottom">
+            <span class="word-bottom-label">Momento del libro:</span>
+            <textarea placeholder="¿En qué parte lo ves?" oninput="updateProgress()"></textarea>
+          </div>
+        </div>
+        <div class="word-item" id="w5">
+          <div class="word-top">
+            <div>
+              <div class="word-top-label">Adjetivo 5</div>
+              <input type="text" placeholder="Escribe aquí..." oninput="updateProgress()" />
+            </div>
+          </div>
+          <div class="word-bottom">
+            <span class="word-bottom-label">Momento del libro:</span>
+            <textarea placeholder="¿En qué parte lo ves?" oninput="updateProgress()"></textarea>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2 -->
+  <div class="card">
+    <div class="card-head">
+      <div class="num-badge">2</div>
+      <h2>La historia en tres partes</h2>
+    </div>
+    <div class="card-body">
+      <div class="hint"><strong>Cómo hacerlo:</strong> Toda historia tiene inicio, nudo y desenlace. Escribe en pocas palabras qué pasa en cada momento. Usa tus propias palabras, no copies el libro.</div>
+      <div class="arc-grid">
+        <div class="arc-box">
+          <div class="arc-head inicio">Inicio <span class="arc-hint">¿Quién aparece? ¿Dónde está Pindo al comenzar?</span></div>
+          <textarea id="arc1" placeholder="Escribe aquí..." oninput="updateProgress()"></textarea>
+        </div>
+        <div class="arc-box">
+          <div class="arc-head nudo">Nudo <span class="arc-hint">¿Cuál es el problema? ¿Qué quiere conseguir Pindo?</span></div>
+          <textarea id="arc2" placeholder="Escribe aquí..." oninput="updateProgress()"></textarea>
+        </div>
+        <div class="arc-box">
+          <div class="arc-head desenlace">Desenlace <span class="arc-hint">¿Cómo termina? ¿Se resuelve el problema?</span></div>
+          <textarea id="arc3" placeholder="Escribe aquí..." oninput="updateProgress()"></textarea>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3 -->
+  <div class="card">
+    <div class="card-head">
+      <div class="num-badge">3</div>
+      <h2>El punto de vista de la maestra</h2>
+    </div>
+    <div class="card-body">
+      <div class="hint"><strong>Cómo hacerlo:</strong> Imagina que eres la maestra. ¿Qué pensaste cuando viste a Pindo entrar por primera vez? Escribe al menos 2 oraciones. Puedes empezar con: <em>"Cuando vi al zorro entrar al salón, yo..."</em></div>
+      <div class="persp-box">
+        <div class="persp-head">✏️ Escribiendo desde el punto de vista de: <strong>la maestra</strong></div>
+        <div class="persp-body">
+          <textarea id="q3" placeholder="Cuando vi al zorro entrar al salón, yo..." oninput="updateProgress()"></textarea>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4 -->
+  <div class="card">
+    <div class="card-head">
+      <div class="num-badge">4</div>
+      <h2>Tu opinión sobre Pindo</h2>
+    </div>
+    <div class="card-body">
+      <div class="hint"><strong>Cómo hacerlo:</strong> Da tu opinión y justifícala. No es suficiente decir "me gusta" — explica <em>por qué</em> con al menos una razón. Escribe mínimo 3 oraciones.</div>
+      <div class="open-box">
+        <textarea id="q4" placeholder="La característica de Pindo que más me llama la atención es... porque..." oninput="updateProgress(); countWords('q4','wc4')"></textarea>
+        <div class="word-count" id="wc4">0 palabras</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 5 -->
+  <div class="card">
+    <div class="card-head">
+      <div class="num-badge">5</div>
+      <h2>Conexión personal</h2>
+    </div>
+    <div class="card-body">
+      <div class="hint"><strong>Cómo hacerlo:</strong> Piensa en ti mismo. ¿Alguna vez te sentiste diferente o fuera de lugar, como Pindo? Si no fue así, ¿conoces a alguien a quien le haya pasado algo parecido?</div>
+      <div class="open-box">
+        <textarea id="q5" placeholder="Yo me identifiqué con Pindo cuando... / Conozco a alguien que..." oninput="updateProgress(); countWords('q5','wc5')"></textarea>
+        <div class="word-count" id="wc5">0 palabras</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 6 -->
+  <div class="card">
+    <div class="card-head">
+      <div class="num-badge">6</div>
+      <h2>¿Cambiarías el final?</h2>
+    </div>
+    <div class="card-body">
+      <div class="hint"><strong>Cómo hacerlo:</strong> Primero haz clic en tu respuesta. Luego explica tu razón. Si lo cambiarías, describe cómo sería tu final.</div>
+      <div class="choice-row">
+        <button class="choice-btn" id="ch-si"  onclick="selectChoice('si')" ><span class="check"></span> Sí, lo cambiaría</button>
+        <button class="choice-btn" id="ch-no"  onclick="selectChoice('no')" ><span class="check"></span> No, me gustó el final</button>
+      </div>
+      <div class="open-box">
+        <textarea id="q6" placeholder="Mi razón es..." oninput="updateProgress(); countWords('q6','wc6')"></textarea>
+        <div class="word-count" id="wc6">0 palabras</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="footer-card">
+    <p>
+      <strong>¡Casi listo!</strong>
+      Revisa que todas las preguntas tengan respuesta antes de entregar tu trabajo a la maestra.
+    </p>
+    <button class="print-btn" onclick="window.print()">🖨️ Imprimir / guardar PDF</button>
+  </div>
+
+</div><!-- end container -->
+
+<script>
+  var choiceSelected = null;
+
+  function selectChoice(val) {
+    choiceSelected = val;
+    var si = document.getElementById('ch-si');
+    var no = document.getElementById('ch-no');
+    if (val === 'si') {
+      si.classList.add('selected');
+      si.querySelector('.check').textContent = '✓';
+      no.classList.remove('selected');
+      no.querySelector('.check').textContent = '';
+    } else {
+      no.classList.add('selected');
+      no.querySelector('.check').textContent = '✓';
+      si.classList.remove('selected');
+      si.querySelector('.check').textContent = '';
+    }
+    updateProgress();
+  }
+
+  function countWords(taId, wcId) {
+    var ta = document.getElementById(taId);
+    var wc = document.getElementById(wcId);
+    if (!ta || !wc) return;
+    var words = ta.value.trim() === '' ? 0 : ta.value.trim().split(/\s+/).length;
+    wc.textContent = words + (words === 1 ? ' palabra' : ' palabras');
+    wc.className = 'word-count' + (words >= 20 ? ' ok' : '');
+  }
+
+  function hasValue(id) {
+    var el = document.getElementById(id);
+    return el && el.value.trim().length > 5;
+  }
+
+  function updateProgress() {
+    var checks = [
+      hasValue('meta-nombre'),
+      hasValue('arc1'),
+      hasValue('arc2'),
+      hasValue('arc3'),
+      hasValue('q3'),
+      hasValue('q4'),
+      hasValue('q5'),
+      hasValue('q6'),
+      choiceSelected !== null,
+      // word items
+      (function() {
+        var filled = 0;
+        for (var i = 1; i <= 5; i++) {
+          var box = document.getElementById('w' + i);
+          if (box) {
+            var inp = box.querySelector('input');
+            if (inp && inp.value.trim().length > 1) filled++;
+          }
+        }
+        return filled >= 3;
+      })()
+    ];
+    var done = checks.filter(Boolean).length;
+    var pct = Math.round((done / checks.length) * 100);
+    document.getElementById('pct-label').textContent = pct + '%';
+    document.getElementById('progress-fill').style.width = pct + '%';
+  }
+
+  // Set today's date
+  var d = new Date();
+  var yyyy = d.getFullYear();
+  var mm = String(d.getMonth()+1).padStart(2,'0');
+  var dd = String(d.getDate()).padStart(2,'0');
+  var f = document.getElementById('meta-fecha');
+  if (f) f.value = yyyy + '-' + mm + '-' + dd;
+</script>
+</body>
+</html>
